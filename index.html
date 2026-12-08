@@ -372,6 +372,10 @@
     .zone-hl p { font-size:0.89rem; line-height:1.7; color:var(--ink-soft); text-align:justify; flex:1; }
     .zone-hl p strong { color:var(--ink); }
     .zone-hl-foot { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 16px; padding-top:12px; border-top:1px solid var(--border-strong); font-family:var(--mono); font-size:0.68rem; font-weight:600; color:var(--primary); }
+    .zone-photo-duo .duo { display:flex; flex-direction:column; gap:3px; width:100%; height:100%; background:#FFF; }
+    .zone-photo-duo .duo figure { position:relative; flex:1 1 0; min-height:0; margin:0; overflow:hidden; }
+    .footer-credits { margin-top:10px; font-size:0.66rem; line-height:1.5; opacity:0.7; }
+    .footer-credits a { color:inherit; text-decoration:underline; }
     .zone-photo { border-radius:12px; border:1.5px solid var(--border); }
     .zone-photo .arch-placeholder { padding:18px; }
     .zone-photo .arch-placeholder-title { font-size:1rem; }
@@ -393,6 +397,15 @@
     .zone-growth-intro p { font-size:0.9rem; line-height:1.7; color:var(--ink-soft); }
     .zone-growth-item { border-left:1.5px solid var(--border-strong); padding-left:16px; }
     .zone-growth .zone-photo { grid-row:span 2; }
+    .zone-growth { grid-template-columns:1fr 1fr !important; align-items:stretch !important; }
+    .zg-left { display:grid; grid-template-columns:1fr 1fr; gap:26px 22px; align-content:start; }
+    .zg-left .zone-growth-intro, .zg-left .zg-wide { grid-column:1 / -1; }
+    .zg-right { display:flex; flex-direction:column; gap:22px; min-height:0; }
+    .zg-pair { flex:1 1 auto; display:grid; grid-template-columns:1fr 1fr; gap:22px; min-height:300px; }
+    .zone-growth .zg-pair .zone-photo { grid-row:auto; aspect-ratio:auto !important; height:100%; }
+    .zone-growth .zone-photo.zone-photo-wide { grid-row:auto; aspect-ratio:16/9; flex:0 0 auto; }
+    @media (max-width:1180px) { .zone-growth { grid-template-columns:1fr !important; } .zg-pair { min-height:0; } .zone-growth .zg-pair .zone-photo { aspect-ratio:4/5 !important; height:auto; } }
+    @media (max-width:640px) { .zg-left, .zg-pair { grid-template-columns:1fr; } .zg-left .zone-growth-intro, .zg-left .zg-wide { grid-column:auto; } .zone-growth .zg-pair .zone-photo, .zone-growth .zone-photo.zone-photo-wide { aspect-ratio:16/10 !important; } }
     @media (max-width:1180px) { .zone-theme-grid, .zone-growth { grid-template-columns:repeat(2,1fr); } }
     @media (max-width:960px) { .zone-hl-grid, .zone-culture-main { grid-template-columns:1fr; } .zone-culture-main .zone-photo { min-height:0; aspect-ratio:16/10 !important; } }
     @media (max-width:640px) { .zone-theme-grid, .zone-growth { grid-template-columns:1fr; } .zone-growth-intro { grid-column:auto; } .zone-theme-grid .zone-photo, .zone-growth .zone-photo { grid-row:auto; min-height:0; aspect-ratio:16/10 !important; } }
@@ -763,7 +776,7 @@
 
         <div class="zone-culture">
           <div class="zone-culture-main">
-            <div class="arch-frame zone-photo" style="aspect-ratio:4/5;"><img src="images/T01_PORTA_NUOVA.jpg" alt="Stazione di Porta Nuova e portici di Via Sacchi" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="arch-placeholder" style="display:none;"><span class="frame-tag-tl">FOTO</span><p class="arch-placeholder-title">Stazione di Porta Nuova e portici di Via Sacchi</p><p class="arch-placeholder-sub">Foto verticale consigliata (file atteso: images/T01_PORTA_NUOVA.jpg)</p></div></div>
+            <div class="arch-frame zone-photo zone-photo-duo" style="aspect-ratio:4/5;"><div class="duo"><figure><img src="images/T01_PORTA_NUOVA.jpg" alt="Stazione di Porta Nuova" loading="lazy" /></figure><figure><img src="images/T01b_PORTICI_VIA_SACCHI.jpg" alt="Portici di via Sacchi" loading="lazy" /></figure></div></div>
             <div class="zone-culture-text">
               <div class="section-eyebrow">L'ARCHITETTURA DI TORINO</div>
               <h3>Tra storia, cultura e tradizione</h3>
@@ -786,18 +799,25 @@
         </div>
 
         <div class="zone-growth">
+          <div class="zg-left">
           <div class="zone-growth-intro">
             <div class="section-eyebrow">AMBITI DI SVILUPPO</div>
             <h3>Una città in crescita, con investimenti già in corso</h3>
             <p>Torino sta vivendo una nuova stagione di investimenti pubblici e privati: infrastrutture, sanità, università e cultura stanno cambiando il volto della città nel raggio di pochi chilometri da Via Sacchi 16.</p>
           </div>
-          <div class="zone-growth-item"><span class="zone-theme-kicker">Metro 2 · Porta Nuova</span><h4>Una nuova linea, con interscambio sotto casa</h4><p>Prima tratta Rebaudengo–Porta Nuova: circa 6,3 km e 10 stazioni, per circa 1 miliardo di euro di lavori a gara. È in opzione il prolungamento Porta Nuova–Politecnico; la fine lavori è prevista nel 2032.</p></div>
-          <div class="arch-frame zone-photo" style="aspect-ratio:4/5;"><img src="images/T04_VALENTINO.jpg" alt="Parco del Valentino e Torino Esposizioni" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="arch-placeholder" style="display:none;"><span class="frame-tag-tl">FOTO</span><p class="arch-placeholder-title">Parco del Valentino e Torino Esposizioni</p><p class="arch-placeholder-sub">Foto verticale consigliata (file atteso: images/T04_VALENTINO.jpg)</p></div></div>
+          <div class="zone-growth-item zg-wide"><span class="zone-theme-kicker">Metro 2 · Porta Nuova</span><h4>Una nuova linea, con interscambio sotto casa</h4><p>Prima tratta Rebaudengo–Porta Nuova: circa 6,3 km e 10 stazioni, per circa 1 miliardo di euro di lavori a gara. È in opzione il prolungamento Porta Nuova–Politecnico; la fine lavori è prevista nel 2032.</p></div>
           <div class="zone-growth-item"><span class="zone-theme-kicker">Parco della Salute</span><h4>Il nuovo polo ospedaliero e di ricerca</h4><p>Nell'area Lingotto: 611 milioni di euro interamente finanziati, 1.040 posti letto e laboratori di ricerca integrata con l'Università. L'avvio dei cantieri è previsto all'inizio del 2027.</p></div>
           <div class="zone-growth-item"><span class="zone-theme-kicker">Città dell'Aerospazio</span><h4>Ricerca e industria dello spazio</h4><p>Politecnico, Leonardo, Regione e Università insieme tra Corso Marche e Corso Francia: circa 12.000 mq di laboratori, una Casa delle Imprese di oltre 16.000 mq e circa 4.100 posti di lavoro previsti.</p></div>
-          <div class="arch-frame zone-photo" style="aspect-ratio:4/5;"><img src="images/T05_CROCETTA.jpg" alt="Crocetta: viali e palazzi liberty" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="arch-placeholder" style="display:none;"><span class="frame-tag-tl">FOTO</span><p class="arch-placeholder-title">Crocetta: viali e palazzi liberty</p><p class="arch-placeholder-sub">Foto verticale consigliata (file atteso: images/T05_CROCETTA.jpg)</p></div></div>
           <div class="zone-growth-item"><span class="zone-theme-kicker">Grandi eventi</span><h4>Un calendario che riempie la città tutto l'anno</h4><p>Le Nitto ATP Finals all'Inalpi Arena, a Torino dal 2021 e confermate anche per il 2027, si affiancano al Salone del Libro, ad Artissima e a Terra Madre: appuntamenti che sostengono la domanda di ospitalità in ogni stagione.</p></div>
           <div class="zone-growth-item"><span class="zone-theme-kicker">Università</span><h4>Nuovi spazi per lo studio e la ricerca</h4><p>Politecnico e Università crescono a Torino Esposizioni e nella Città dell'Aerospazio: più studenti, docenti e ricercatori, e una domanda abitativa che si rinnova ogni anno.</p></div>
+          </div>
+          <div class="zg-right">
+            <div class="zg-pair">
+          <div class="arch-frame zone-photo" style="aspect-ratio:4/5;"><img src="images/T05_CROCETTA.jpg" alt="Crocetta: viali e palazzi liberty" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="arch-placeholder" style="display:none;"><span class="frame-tag-tl">FOTO</span><p class="arch-placeholder-title">Crocetta: viali e palazzi liberty</p><p class="arch-placeholder-sub">Foto verticale consigliata (file atteso: images/T05_CROCETTA.jpg)</p></div></div>
+          <div class="arch-frame zone-photo zone-photo-duo" style="aspect-ratio:4/5;"><div class="duo"><figure><img src="images/T04_VALENTINO.jpg" alt="Castello del Valentino" loading="lazy" /></figure><figure><img src="images/T04b_GIARDINO_ROCCIOSO.jpg" alt="Giardino roccioso del Parco del Valentino" loading="lazy" /></figure></div></div>
+            </div>
+          <div class="arch-frame zone-photo zone-photo-wide"><img src="images/T04c_MONTE_CAPPUCCINI.jpg" alt="Monte dei Cappuccini visto dal Po" loading="lazy" /></div>
+          </div>
         </div>
       </div>
     </section>
@@ -974,6 +994,7 @@
       <div>Via Paolo Sacchi 16, 10128 Torino · Progetto CROTTI STP | studio di architettura</div>
       <div>Operazione e vendita: DHOMET Immobiliare · Tel. +39 011 0262860</div>
     </div>
+    <div class="container footer-credits">Crediti fotografici (Wikimedia Commons): <a href="https://commons.wikimedia.org/wiki/File:L%E2%80%99illuminazione.jpg" target="_blank" rel="noopener">stazione di Porta Nuova</a>, Alezmarca01, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Arcades_in_Via_Sacchi,_Torino_(7551484220).jpg" target="_blank" rel="noopener">portici di via Sacchi</a>, photobeppus, CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Mole_Antonelliana_di_sera.jpg" target="_blank" rel="noopener">Mole Antonelliana</a>, Abbrey82, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Torino_-_Piazza_San_Carlo_-_2.jpg" target="_blank" rel="noopener">piazza San Carlo</a>, Benjamin Smith, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Universit%C3%A0_del_Valentino.JPG" target="_blank" rel="noopener">Castello del Valentino</a>, SerenaBernardi, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Giardino_roccioso_fiorito.JPG" target="_blank" rel="noopener">giardino roccioso</a>, Annaelle19, CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Monte_dei_Cappuccini.jpg" target="_blank" rel="noopener">Monte dei Cappuccini</a>, Pmk58, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:CorsoG-Ferraris22.jpg" target="_blank" rel="noopener">corso Galileo Ferraris</a>, Enryonthecloud, pubblico dominio.</div>
   </footer>
 
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Torna su" title="Torna su">↑</button>
