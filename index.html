@@ -1185,7 +1185,7 @@
         function addBase(b) { if (b && bases.indexOf(b) === -1) bases.push(b); }
         if (plan.fileCandidates && plan.fileCandidates.length) plan.fileCandidates.forEach(addBase); else addBase(plan.fileBase);
         var list = [];
-        bases.forEach(function (b) { ['.jpg','.jpeg','.png','.JPG'].forEach(function (ext) { var u = 'images/' + b + ext; if (list.indexOf(u) === -1) list.push(u); }); });
+        bases.forEach(function (b) { ['.jpg','.jpeg','.png','.JPG'].forEach(function (ext) { ['', 'images/'].forEach(function (dir) { var u = dir + b + ext; if (list.indexOf(u) === -1) list.push(u); }); }); });
         return list;
       }
 
