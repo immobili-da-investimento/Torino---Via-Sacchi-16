@@ -552,7 +552,8 @@
     .asis-foot { font-size:0.8rem; color:var(--ink-muted); line-height:1.6; margin-top:14px; max-width:100ch; }
     .inline-link { color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
     @media (max-width:760px) { .asis-grid { grid-template-columns:1fr; } .row-filler { display:none; } .asis-note { flex-direction:column; gap:8px; } }
-      /* Sottomenu */
+      html, body { font-variant-emoji: text; }
+    /* Sottomenu */
     .nav-item { position:relative; display:flex; align-items:center; }
     .nav-item.has-sub > a { padding-right:12px; }
     .nav-item.has-sub > a::before { content:""; position:absolute; right:0; top:50%; margin-top:-2px; border:3.5px solid transparent; border-top:4px solid currentColor; }
@@ -600,7 +601,7 @@
         <div class="nav-item"><a href="#riepilogo">Tabella dati</a></div>
         <div class="nav-item"><a href="#contatti">Contatti</a></div>
       </nav>
-      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Apri menu">☰</button>
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Apri menu">☰︎</button>
     </div>
     <div class="mobile-drawer" id="mobile-drawer">
       <a href="#palazzo">Il palazzo</a>
@@ -627,7 +628,7 @@
             <h1 class="hero-title">Via Sacchi <em>16</em></h1>
             <p class="hero-sub">Fascino ottocentesco nel cuore di Torino, reinterpretato con <strong>appartamenti di taglio contemporaneo e altamente funzionali</strong>.</p>
             <div class="hero-cta-row">
-              <button type="button" class="btn btn-primary" data-open-dossier>✉ Richiedi Dossier</button>
+              <button type="button" class="btn btn-primary" data-open-dossier>✉︎ Richiedi Dossier</button>
               <a target="_blank" rel="noopener" href="mailto:info@dhomet.com?subject=Informazioni%20commerciali%20-%20Via%20Sacchi%2016%20Torino" class="btn btn-outline">Informazioni commerciali</a>
               <a target="_blank" rel="noopener" href="mailto:bragacrotti@gmail.com?subject=Informazioni%20tecniche%20-%20Via%20Sacchi%2016%20Torino" class="btn btn-soft">Informazioni tecniche</a>
             </div>
@@ -654,7 +655,7 @@
           <div class="arch-placeholder" style="display:none;"><span class="frame-tag-tl">IMG-01</span><span class="frame-tag-tr">FORMATO ORIZZONTALE</span><p class="arch-placeholder-title">Via Paolo Sacchi 16, Torino</p><p class="arch-placeholder-sub">Facciata e portici storici su Via Sacchi (file atteso: images/hero.jpg)</p></div>
           <div class="hero-photo-cap">
             <span>Via Paolo Sacchi 16, 10128 Torino — Portici storici ottocenteschi a 150 m da Porta Nuova</span>
-            <a href="https://www.google.com/maps/@?api=1&map_action=pano&pano=fbUbPlHWWF1Lnrhyy32ZEQ&viewpoint=45.0613735,7.6764041&heading=286.5&pitch=0&fov=80" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Apri su Google Street View ↗</a>
+            <a href="https://www.google.com/maps/@?api=1&map_action=pano&pano=fbUbPlHWWF1Lnrhyy32ZEQ&viewpoint=45.0613735,7.6764041&heading=286.5&pitch=0&fov=80" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Apri su Google Street View ↗︎</a>
           </div>
         </div>
       </div>
@@ -914,7 +915,7 @@
         <div class="section-eyebrow">06 · QUADRO SINOTTICO SUPERFICI</div>
         <h2 class="section-heading">Tabella riassuntiva dei dati</h2>
         <p class="section-lead">Superfici del piano terreno e del piano interrato, venduti nello stato attuale, e quadro sinottico delle soluzioni progettuali: per configurazione dell'intero stabile, per soluzione e per singolo piano, con confronto diretto tra superficie commerciale vendibile (S.C.V.) e superficie utile (S.U.).</p>
-        <div class="info-btn-row"><button type="button" id="tables-download-btn" class="btn btn-primary btn-sm">⬇ Scarica tutte le tabelle (PDF)</button><button type="button" class="btn btn-soft btn-sm" data-open-info="scv">▦ Specchietto coefficienti S.C.V.</button><button type="button" class="btn btn-soft btn-sm" data-open-info="su">▦ Specchietto S.U.</button></div>
+        <div class="info-btn-row"><button type="button" id="tables-download-btn" class="btn btn-primary btn-sm">⬇︎ Scarica tutte le tabelle (PDF)</button><button type="button" class="btn btn-soft btn-sm" data-open-info="scv">▦︎ Specchietto coefficienti S.C.V.</button><button type="button" class="btn btn-soft btn-sm" data-open-info="su">▦︎ Specchietto S.U.</button></div>
 
         <div id="piani-stato-attuale">
           <div class="section-eyebrow sub-eyebrow">Venduti nello stato attuale</div>
@@ -980,7 +981,7 @@
         <p class="section-lead">Per disponibilità, prezzi e visite scrivi a DHOMET Immobiliare; per capitolato, varianti distributive e domande tecniche a CROTTI STP. In alternativa compila il modulo «Richiedi Dossier».</p>
 
         <div class="dossier-banner">
-          <button type="button" class="btn btn-mint" data-open-dossier>✉ Compila il modulo — Richiedi Dossier</button>
+          <button type="button" class="btn btn-mint" data-open-dossier>✉︎ Compila il modulo — Richiedi Dossier</button>
         </div>
 
         <div class="contacts-grid">
@@ -989,13 +990,13 @@
               <p class="contact-kicker">OPERAZIONE E VENDITA</p>
               <h3 class="contact-title">DHOMET Immobiliare</h3>
               <ul class="contact-list">
-                <li><span class="contact-icon">⌖</span><a href="https://www.google.com/maps/search/?api=1&query=Via+della+Rocca+29%2Fa%2C+10123+Torino+TO" target="_blank" rel="noopener noreferrer">Via della Rocca, 29/a, 10123 Torino TO ↗</a></li>
-                <li><span class="contact-icon">✉</span><a target="_blank" rel="noopener" href="mailto:info@dhomet.com">info@dhomet.com</a></li>
-                <li><span class="contact-icon">☎</span><a href="tel:+390110262860">+39 011 0262860</a></li>
-                <li><span class="contact-icon">↗</span><a href="https://www.dhomet.com/" target="_blank" rel="noopener noreferrer">www.dhomet.com</a></li>
+                <li><span class="contact-icon">⌖︎</span><a href="https://www.google.com/maps/search/?api=1&query=Via+della+Rocca+29%2Fa%2C+10123+Torino+TO" target="_blank" rel="noopener noreferrer">Via della Rocca, 29/a, 10123 Torino TO ↗︎</a></li>
+                <li><span class="contact-icon">✉︎</span><a target="_blank" rel="noopener" href="mailto:info@dhomet.com">info@dhomet.com</a></li>
+                <li><span class="contact-icon">☎︎</span><a href="tel:+390110262860">+39 011 0262860</a></li>
+                <li><span class="contact-icon">↗︎</span><a href="https://www.dhomet.com/" target="_blank" rel="noopener noreferrer">www.dhomet.com</a></li>
               </ul>
             </div>
-            <div><a target="_blank" rel="noopener" href="mailto:info@dhomet.com?subject=Informazioni%20commerciali%20-%20Via%20Sacchi%2016%20Torino" class="btn btn-primary btn-full">✉ Scrivi a DHOMET — Informazioni commerciali</a></div>
+            <div><a target="_blank" rel="noopener" href="mailto:info@dhomet.com?subject=Informazioni%20commerciali%20-%20Via%20Sacchi%2016%20Torino" class="btn btn-primary btn-full">✉︎ Scrivi a DHOMET — Informazioni commerciali</a></div>
           </div>
 
           <div class="contact-box">
@@ -1003,12 +1004,12 @@
               <p class="contact-kicker">PROGETTO DI RISTRUTTURAZIONE</p>
               <h3 class="contact-title">CROTTI STP | studio di architettura</h3>
               <ul class="contact-list">
-                <li><span class="contact-icon">⌖</span><a href="https://www.google.com/maps/search/?api=1&query=Corso+Duca+degli+Abruzzi+27%2C+10129+Torino" target="_blank" rel="noopener noreferrer">Corso Duca degli Abruzzi 27, 10129 - Torino ↗</a></li>
-                <li><span class="contact-icon">✉</span><a target="_blank" rel="noopener" href="mailto:bragacrotti@gmail.com">bragacrotti@gmail.com</a></li>
-                <li><span class="contact-icon">☎</span><a href="tel:+393493416640">+39 349 3416640</a></li>
+                <li><span class="contact-icon">⌖︎</span><a href="https://www.google.com/maps/search/?api=1&query=Corso+Duca+degli+Abruzzi+27%2C+10129+Torino" target="_blank" rel="noopener noreferrer">Corso Duca degli Abruzzi 27, 10129 - Torino ↗︎</a></li>
+                <li><span class="contact-icon">✉︎</span><a target="_blank" rel="noopener" href="mailto:bragacrotti@gmail.com">bragacrotti@gmail.com</a></li>
+                <li><span class="contact-icon">☎︎</span><a href="tel:+393493416640">+39 349 3416640</a></li>
               </ul>
             </div>
-            <div><a target="_blank" rel="noopener" href="mailto:bragacrotti@gmail.com?subject=Informazioni%20tecniche%20-%20Via%20Sacchi%2016%20Torino" class="btn btn-outline btn-full">✉ Scrivi a CROTTI STP — Informazioni tecniche</a></div>
+            <div><a target="_blank" rel="noopener" href="mailto:bragacrotti@gmail.com?subject=Informazioni%20tecniche%20-%20Via%20Sacchi%2016%20Torino" class="btn btn-outline btn-full">✉︎ Scrivi a CROTTI STP — Informazioni tecniche</a></div>
           </div>
         </div>
       </div>
@@ -1023,15 +1024,15 @@
     <div class="container footer-credits">Crediti fotografici (Wikimedia Commons): <a href="https://commons.wikimedia.org/wiki/File:L%E2%80%99illuminazione.jpg" target="_blank" rel="noopener">stazione di Porta Nuova</a>, Alezmarca01, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Arcades_in_Via_Sacchi,_Torino_(7551484220).jpg" target="_blank" rel="noopener">portici di via Sacchi</a>, photobeppus, CC BY-SA 2.0 · <a href="https://commons.wikimedia.org/wiki/File:Mole_Antonelliana_di_sera.jpg" target="_blank" rel="noopener">Mole Antonelliana</a>, Abbrey82, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Torino_-_Piazza_San_Carlo_-_2.jpg" target="_blank" rel="noopener">piazza San Carlo</a>, Benjamin Smith, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Universit%C3%A0_del_Valentino.JPG" target="_blank" rel="noopener">Castello del Valentino</a>, SerenaBernardi, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:Giardino_roccioso_fiorito.JPG" target="_blank" rel="noopener">giardino roccioso</a>, Annaelle19, CC BY-SA 3.0 · <a href="https://commons.wikimedia.org/wiki/File:Monte_dei_Cappuccini.jpg" target="_blank" rel="noopener">Monte dei Cappuccini</a>, Pmk58, CC BY-SA 4.0 · <a href="https://commons.wikimedia.org/wiki/File:CorsoG-Ferraris22.jpg" target="_blank" rel="noopener">corso Galileo Ferraris</a>, Enryonthecloud, pubblico dominio.</div>
   </footer>
 
-  <button type="button" class="back-to-top" id="back-to-top" aria-label="Torna su" title="Torna su">↑</button>
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Torna su" title="Torna su">↑︎</button>
 
   <div id="img-lightbox" class="img-lightbox" role="dialog" aria-modal="true" aria-label="Planimetria a schermo intero">
     <div class="lightbox-topbar">
       <div class="lightbox-title" id="lightbox-title">Planimetria</div>
       <div class="lightbox-actions">
         <button id="lightbox-zoom-btn" type="button" class="btn btn-outline btn-sm">🔍 Zoom 1.6x</button>
-        <button id="lightbox-download-btn" type="button" class="btn btn-primary btn-sm">⬇ Scarica planimetria</button>
-        <button id="lightbox-close-btn" type="button" class="btn btn-secondary btn-sm">✕ Chiudi</button>
+        <button id="lightbox-download-btn" type="button" class="btn btn-primary btn-sm">⬇︎ Scarica planimetria</button>
+        <button id="lightbox-close-btn" type="button" class="btn btn-secondary btn-sm">✕︎ Chiudi</button>
       </div>
     </div>
     <button id="lightbox-prev-btn" type="button" class="lightbox-nav prev" aria-label="Precedente">‹</button>
@@ -1044,8 +1045,8 @@
       <div class="modal-head">
         <div class="modal-title-wrap"><div id="modal-meta" class="plan-top-meta"></div><h3 id="modal-title" class="modal-title">Titolo</h3></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button id="modal-zoom-btn" type="button" class="btn btn-soft btn-sm">⤢ A schermo intero</button>
-          <button id="modal-download-btn" type="button" class="btn btn-secondary btn-sm">⬇ Scarica planimetria</button>
+          <button id="modal-zoom-btn" type="button" class="btn btn-soft btn-sm">⤢︎ A schermo intero</button>
+          <button id="modal-download-btn" type="button" class="btn btn-secondary btn-sm">⬇︎ Scarica planimetria</button>
           <button id="modal-close-btn" type="button" class="btn btn-outline btn-sm">Chiudi</button>
         </div>
       </div>
@@ -1061,7 +1062,7 @@
     <div class="modal-box info-box">
       <div class="modal-head">
         <div><div id="info-kicker" class="info-kicker">Specchietto e guida al calcolo</div><h3 id="info-title" class="modal-title">Superficie commerciale vendibile (S.C.V.)</h3></div>
-        <button id="info-close-btn" type="button" class="btn btn-outline btn-sm">✕ Chiudi</button>
+        <button id="info-close-btn" type="button" class="btn btn-outline btn-sm">✕︎ Chiudi</button>
       </div>
       <div class="info-scroll">
         <div id="info-guide-top" class="info-guide"></div>
@@ -1070,7 +1071,7 @@
       </div>
       <div class="info-footer">
         <p id="info-foot" class="info-foot"></p>
-        <div class="info-footer-actions"><button id="info-csv-btn" type="button" class="btn btn-outline btn-sm">⬇ Scarica CSV</button><button id="info-pdf-btn" type="button" class="btn btn-primary btn-sm">⬇ Scarica PDF</button></div>
+        <div class="info-footer-actions"><button id="info-csv-btn" type="button" class="btn btn-outline btn-sm">⬇︎ Scarica CSV</button><button id="info-pdf-btn" type="button" class="btn btn-primary btn-sm">⬇︎ Scarica PDF</button></div>
       </div>
     </div>
   </div>
@@ -1080,7 +1081,7 @@
     <div class="modal-box nda-box">
       <div class="modal-head">
         <div><div class="info-kicker">Prima del download</div><h3 id="nda-title" class="modal-title">Accordo di riservatezza e non divulgazione</h3></div>
-        <button type="button" id="nda-close-btn" class="btn btn-outline btn-sm">✕ Chiudi</button>
+        <button type="button" id="nda-close-btn" class="btn btn-outline btn-sm">✕︎ Chiudi</button>
       </div>
       <form id="nda-form" class="nda-scroll" novalidate>
         <p id="nda-intro" class="nda-intro"></p>
@@ -1110,7 +1111,7 @@
       </form>
       <div class="info-footer">
         <p id="nda-foot" class="info-foot">Tutti i campi sono obbligatori, salvo quelli indicati come facoltativi. <button type="button" class="metric-help-link" id="nda-read">Leggi l'accordo*</button></p>
-        <button type="submit" form="nda-form" id="nda-submit" class="btn btn-primary btn-sm">☑ <span id="nda-submit-label">Accetta e scarica</span></button>
+        <button type="submit" form="nda-form" id="nda-submit" class="btn btn-primary btn-sm">☑︎ <span id="nda-submit-label">Accetta e scarica</span></button>
       </div>
     </div>
   </div>
@@ -1122,7 +1123,7 @@
         <button type="button" id="dossier-close-btn" class="btn btn-outline btn-sm">Chiudi</button>
       </div>
       <div class="modal-body">
-        <button type="button" id="dossier-download-btn" class="dossier-dl"><span><strong>⬇ Scarica il dossier (PDF)</strong><small>117 pagine · previa accettazione dell'accordo di riservatezza</small></span><span aria-hidden="true">→</span></button>
+        <button type="button" id="dossier-download-btn" class="dossier-dl"><span><strong>⬇︎ Scarica il dossier (PDF)</strong><small>117 pagine · previa accettazione dell'accordo di riservatezza</small></span><span aria-hidden="true">→</span></button>
         <div class="dossier-or">Oppure richiedi informazioni</div>
         <p style="font-size:0.86rem; color:var(--ink-soft); line-height:1.55;">Compila il modulo per ricevere disponibilità, listino e planimetrie di interesse. La richiesta arriva direttamente a DHOMET (informazioni commerciali) o a CROTTI STP (informazioni tecniche).</p>
         <form id="dossier-form" class="form-grid">
@@ -1766,7 +1767,7 @@
 
       function createSimpleCardElement(plan, contextList) {
         var card = document.createElement('article'); card.className = 'plan-card';
-        card.innerHTML = '<div class="plan-media-wrap"><div class="arch-frame plan-contain"><span class="corner-tl"></span><span class="corner-tr"></span><span class="corner-bl"></span><span class="corner-br"></span><img alt="' + plan.title + '" decoding="async" /><div class="arch-placeholder" style="display:none;"><span class="frame-tag-tl">' + plan.code + '</span><span class="frame-tag-tr">FORMATO ORIZZONTALE</span><p class="arch-placeholder-title">Immagine in attesa di inserimento</p><p class="arch-placeholder-sub">File atteso: images/' + plan.fileBase + '.jpg</p></div></div><button type="button" class="hover-zoom-btn">⤢ A schermo intero</button></div><div class="plan-body"><div class="plan-top-meta"><span class="plan-top-code">' + plan.tag + '</span><span class="plan-top-floor">' + (plan.floorLabel || plan.title) + '</span></div><h3 class="plan-title">' + plan.title + '</h3><p class="plan-subnote">' + plan.note + '</p><div class="plan-actions"><button type="button" class="btn btn-primary btn-sm btn-dl">⬇ Scarica planimetria</button></div></div>';
+        card.innerHTML = '<div class="plan-media-wrap"><div class="arch-frame plan-contain"><span class="corner-tl"></span><span class="corner-tr"></span><span class="corner-bl"></span><span class="corner-br"></span><img alt="' + plan.title + '" decoding="async" /><div class="arch-placeholder" style="display:none;"><span class="frame-tag-tl">' + plan.code + '</span><span class="frame-tag-tr">FORMATO ORIZZONTALE</span><p class="arch-placeholder-title">Immagine in attesa di inserimento</p><p class="arch-placeholder-sub">File atteso: images/' + plan.fileBase + '.jpg</p></div></div><button type="button" class="hover-zoom-btn">⤢︎ A schermo intero</button></div><div class="plan-body"><div class="plan-top-meta"><span class="plan-top-code">' + plan.tag + '</span><span class="plan-top-floor">' + (plan.floorLabel || plan.title) + '</span></div><h3 class="plan-title">' + plan.title + '</h3><p class="plan-subnote">' + plan.note + '</p><div class="plan-actions"><button type="button" class="btn btn-primary btn-sm btn-dl">⬇︎ Scarica planimetria</button></div></div>';
         loadWithFallback(card.querySelector('img'), card.querySelector('.arch-placeholder'), plan);
         card.querySelector('.plan-media-wrap').addEventListener('click', function () { openLightbox(plan, contextList); });
         card.querySelector('.btn-dl').addEventListener('click', function () { downloadPlan(plan); });
@@ -1784,7 +1785,7 @@
         if (plan.type === 'ARREDATA') badges += '<span class="media-badge">Arredata</span>';
         if (plan.type === 'TECNICA') badges += '<span class="media-badge tech">Tavola tecnica</span>';
         if (plan.isVariant) badges += '<span class="media-badge var">Variante</span>';
-        card.innerHTML = '<div class="plan-media-wrap">' + (badges ? '<div class="plan-media-badges">' + badges + '</div>' : '') + '<div class="arch-frame plan-contain"><span class="corner-tl"></span><span class="corner-tr"></span><span class="corner-bl"></span><span class="corner-br"></span><img alt="' + plan.title + '" decoding="async" /><div class="arch-placeholder" style="display:none;"><span class="frame-tag-tl">' + plan.code + '</span><span class="frame-tag-tr">FORMATO ORIZZONTALE</span><p class="arch-placeholder-title">Immagine in attesa di inserimento</p><p class="arch-placeholder-sub">File atteso: images/' + plan.fileBase + '.jpg</p></div></div><button type="button" class="hover-zoom-btn">⤢ A schermo intero</button></div><div class="plan-body"><div class="plan-top-meta"><span class="plan-top-code">' + plan.tag + '</span><span class="plan-top-floor">' + (plan.floorLabel || plan.floor) + '</span></div><h3 class="plan-title">' + plan.title + '</h3><div class="plan-metrics"><div class="metric-box"><div class="metric-label">S.C.V. · SUPERFICIE COMMERCIALE</div><div class="metric-value">' + plan.scv + '</div></div><div class="metric-box"><div class="metric-label">S.U. · SUPERFICIE UTILE</div><div class="metric-value">' + plan.su + '</div></div></div>' + INFO_LINKS_HTML + '<div class="rooms-block">' + subHtml + (/SOPPALCO/.test(plan.floorLabel || '') ? '' : '<div class="rooms-header-row"><div class="rooms-kicker">Superficie locali (mq)</div></div>') + buildGroupsHtml(plan.groups, true, plan.groups.length > 1) + '</div><div class="plan-actions"><button type="button" class="btn btn-primary btn-sm btn-dl">⬇ Scarica planimetria</button><button type="button" class="btn btn-soft btn-sm btn-det">Dettagli completi</button></div></div>';
+        card.innerHTML = '<div class="plan-media-wrap">' + (badges ? '<div class="plan-media-badges">' + badges + '</div>' : '') + '<div class="arch-frame plan-contain"><span class="corner-tl"></span><span class="corner-tr"></span><span class="corner-bl"></span><span class="corner-br"></span><img alt="' + plan.title + '" decoding="async" /><div class="arch-placeholder" style="display:none;"><span class="frame-tag-tl">' + plan.code + '</span><span class="frame-tag-tr">FORMATO ORIZZONTALE</span><p class="arch-placeholder-title">Immagine in attesa di inserimento</p><p class="arch-placeholder-sub">File atteso: images/' + plan.fileBase + '.jpg</p></div></div><button type="button" class="hover-zoom-btn">⤢︎ A schermo intero</button></div><div class="plan-body"><div class="plan-top-meta"><span class="plan-top-code">' + plan.tag + '</span><span class="plan-top-floor">' + (plan.floorLabel || plan.floor) + '</span></div><h3 class="plan-title">' + plan.title + '</h3><div class="plan-metrics"><div class="metric-box"><div class="metric-label">S.C.V. · SUPERFICIE COMMERCIALE</div><div class="metric-value">' + plan.scv + '</div></div><div class="metric-box"><div class="metric-label">S.U. · SUPERFICIE UTILE</div><div class="metric-value">' + plan.su + '</div></div></div>' + INFO_LINKS_HTML + '<div class="rooms-block">' + subHtml + (/SOPPALCO/.test(plan.floorLabel || '') ? '' : '<div class="rooms-header-row"><div class="rooms-kicker">Superficie locali (mq)</div></div>') + buildGroupsHtml(plan.groups, true, plan.groups.length > 1) + '</div><div class="plan-actions"><button type="button" class="btn btn-primary btn-sm btn-dl">⬇︎ Scarica planimetria</button><button type="button" class="btn btn-soft btn-sm btn-det">Dettagli completi</button></div></div>';
         loadWithFallback(card.querySelector('img'), card.querySelector('.arch-placeholder'), plan);
         if (plan.type === 'ARREDATA') {
           // Planimetria arredata: solo immagine; dati e tabelle stanno nella tavola tecnica corrispondente.
@@ -1956,7 +1957,7 @@
         if (!force && !est && v.length < (/^\d/.test(v) ? 11 : 16)) { msg.hidden = true; inp.classList.remove('bad', 'good'); return; }
         if (!v && !force) { msg.hidden = true; return; }
         var st = cfStatus(inp.value);
-        msg.textContent = st.ok ? (st.msg ? '✓ ' + st.msg : '') : st.msg;
+        msg.textContent = st.ok ? (st.msg ? '✓︎ ' + st.msg : '') : st.msg;
         msg.className = 'nda-msg' + (st.ok ? ' ok' : ''); msg.hidden = !msg.textContent;
         inp.classList.toggle('bad', !st.ok); inp.classList.toggle('good', st.ok);
       }
@@ -2012,7 +2013,7 @@
           + '<h1>Accordo di riservatezza e non divulgazione</h1><div class="sub">Via Paolo Sacchi 16, 10128 Torino · Codice <span class="id">' + r.id + '</span></div>'
           + '<table>' + row('Nome e cognome', r.nome) + row(r.estero ? 'Codice fiscale estero' : 'Codice fiscale / P.IVA', r.cf) + row('Società / Ente', r.societa) + row('Ruolo', r.ruolo) + row('Email', r.email + (NDA_ENDPOINT ? ' (verificata con codice)' : '')) + row('Telefono', r.telefono) + row('Data e ora', r.data + ' ore ' + r.ora) + '</table>'
           + ndaTextHtml()
-          + '<div class="acc">☑ Il Ricevente ha dichiarato di aver letto e di accettare, sottoscrivendolo, il presente accordo, e ha acconsentito al trattamento dei propri dati personali ai sensi del Reg. UE 2016/679.</div>'
+          + '<div class="acc">☑︎ Il Ricevente ha dichiarato di aver letto e di accettare, sottoscrivendolo, il presente accordo, e ha acconsentito al trattamento dei propri dati personali ai sensi del Reg. UE 2016/679.</div>'
           + '<div class="small">Accettato online il ' + r.data + ' alle ore ' + r.ora + ' mediante spunta della casella di accettazione' + (NDA_ENDPOINT ? ' e conferma con il codice inviato all\'email del Ricevente' : '') + ' · Codice identificativo ' + r.id + '</div></body></html>';
       }
       function ndaPayload(r) {
@@ -2074,7 +2075,7 @@
         if (!force && !est && v.length < (/^\d/.test(v) ? 11 : 16)) { msg.hidden = true; inp.classList.remove('bad', 'good'); return; }
         if (!v && !force) { msg.hidden = true; return; }
         var st = cfStatus(inp.value, est);
-        msg.textContent = st.ok ? (st.msg ? '✓ ' + st.msg : '') : st.msg;
+        msg.textContent = st.ok ? (st.msg ? '✓︎ ' + st.msg : '') : st.msg;
         msg.className = 'nda-msg' + (st.ok ? ' ok' : ''); msg.hidden = !msg.textContent;
         inp.classList.toggle('bad', !st.ok); inp.classList.toggle('good', st.ok);
       }
