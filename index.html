@@ -552,7 +552,33 @@
     .asis-foot { font-size:0.8rem; color:var(--ink-muted); line-height:1.6; margin-top:14px; max-width:100ch; }
     .inline-link { color:var(--primary); font-weight:700; text-decoration:underline; text-underline-offset:3px; }
     @media (max-width:760px) { .asis-grid { grid-template-columns:1fr; } .row-filler { display:none; } .asis-note { flex-direction:column; gap:8px; } }
-  </style>
+      /* Sottomenu */
+    .nav-item { position:relative; display:flex; align-items:center; }
+    .nav-item.has-sub > a { padding-right:12px; }
+    .nav-item.has-sub > a::before { content:""; position:absolute; right:0; top:50%; margin-top:-2px; border:3.5px solid transparent; border-top:4px solid currentColor; }
+    .nav-sub { position:absolute; top:100%; left:-14px; min-width:250px; margin-top:8px; padding:8px; background:#FFF; border:1.5px solid var(--border); border-radius:12px; box-shadow:var(--shadow-md); display:none; flex-direction:column; gap:1px; z-index:80; white-space:nowrap; }
+    .nav-sub::before { content:""; position:absolute; left:0; right:0; top:-12px; height:12px; }
+    .nav-item:hover > .nav-sub, .nav-item.open > .nav-sub, .nav-item:focus-within > .nav-sub { display:flex; }
+    .nav-sub a { padding:7px 10px !important; border-radius:8px; font-size:0.8rem; font-weight:500; color:var(--ink-soft); }
+    .nav-sub a::after { display:none !important; }
+    .nav-sub a:hover { background:var(--bg-tint); color:var(--primary); }
+    .nav-sub .nav-sub-sep { font-family:var(--mono); font-size:0.62rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--secondary); padding:8px 10px 3px; }
+    .nav-item:last-child .nav-sub, .nav-item:nth-last-child(2) .nav-sub { left:auto; right:-14px; }
+    .drawer-sub { display:none; flex-direction:column; padding:2px 0 8px 14px; border-bottom:1px solid var(--border); }
+    .drawer-sub.open { display:flex; }
+    .mobile-drawer .drawer-sub a { padding:7px 6px; font-size:0.86rem; font-weight:500; color:var(--ink-soft); border-bottom:none; }
+    .mobile-drawer a.has-sub { display:flex; justify-content:space-between; align-items:center; }
+    .mobile-drawer a.has-sub::after { content:"▾"; font-size:0.8rem; color:var(--ink-muted); transition:transform var(--transition); }
+    .mobile-drawer a.has-sub.open::after { transform:rotate(180deg); }
+    /* Tablet e smartphone: le foto non si tagliano mai, si scalano intere */
+    @media (max-width:1180px) {
+      .arch-frame:not(.plan-contain) { aspect-ratio:auto !important; height:auto !important; min-height:0 !important; }
+      .arch-frame:not(.plan-contain) > img { display:block; width:100%; height:auto !important; object-fit:contain !important; }
+      .zone-photo-duo .duo { height:auto !important; }
+      .zone-photo-duo .duo figure { flex:none !important; }
+      .zone-photo-duo .duo img { display:block; width:100%; height:auto !important; object-fit:contain !important; }
+    }
+</style>
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress"></div>
@@ -566,13 +592,13 @@
         <span>Via Sacchi 16</span>
       </a>
       <nav class="nav-links" id="desktop-nav">
-        <a href="#palazzo">Il palazzo</a>
-        <a href="#zona">La zona</a>
-        <a href="#situazione-attuale">Stato di fatto</a>
-        <a href="#soluzioni-progettuali">Soluzioni progettuali</a>
-        <a href="#unita">Singole unità</a>
-        <a href="#riepilogo">Tabella dati</a>
-        <a href="#contatti">Contatti</a>
+        <div class="nav-item"><a href="#palazzo">Il palazzo</a></div>
+        <div class="nav-item"><a href="#zona">La zona</a></div>
+        <div class="nav-item"><a href="#situazione-attuale">Stato di fatto</a></div>
+        <div class="nav-item"><a href="#soluzioni-progettuali">Soluzioni progettuali</a></div>
+        <div class="nav-item"><a href="#unita">Singole unità</a></div>
+        <div class="nav-item"><a href="#riepilogo">Tabella dati</a></div>
+        <div class="nav-item"><a href="#contatti">Contatti</a></div>
       </nav>
       <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Apri menu">☰</button>
     </div>
@@ -1160,7 +1186,7 @@
       mobileDrawer.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { mobileDrawer.classList.remove('open'); }); });
       backTopBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
-      var navLinks = Array.prototype.slice.call(document.querySelectorAll('#desktop-nav a'));
+      var navLinks = Array.prototype.slice.call(document.querySelectorAll('#desktop-nav > .nav-item > a'));
       var trackedSections = navLinks.map(function (a) { return { link: a, el: document.querySelector(a.getAttribute('href')) }; }).filter(function (i) { return i.el; });
       window.addEventListener('scroll', function () {
         var y = window.scrollY || window.pageYOffset, docH = document.documentElement.scrollHeight - window.innerHeight;
@@ -2135,6 +2161,54 @@
       renderBuildingSummaries();
       renderSummary();
     })();
+  </script>
+
+  <script>
+  /* Sottomenu della barra in alto e del menu per tablet e smartphone */
+  (function () {
+    var SUB = {
+      '#zona': [['Il contesto', '#zona'], ["Punti d'interesse del quartiere", 'h:zona|Punti d'], ['Tra storia, cultura e tradizione', 'h:zona|Tra storia'], ['Una città in crescita', 'h:zona|Una città in crescita']],
+      '#situazione-attuale': [['Tutte le piante', '#situazione-attuale'], ['Piano interrato', 'plan:stato-attuale-grid|Piano interrato'], ['Piano terreno', 'plan:stato-attuale-grid|Piano terreno'], ['Piano primo', 'plan:stato-attuale-grid|Piano primo'], ['Piano secondo', 'plan:stato-attuale-grid|Piano secondo'], ['Piano secondo · soppalco', 'plan:stato-attuale-grid|Piano secondo - soppalco'], ['Piano terzo', 'plan:stato-attuale-grid|Piano terzo'], ['Piano terzo · soppalco', 'plan:stato-attuale-grid|Piano terzo - soppalco'], ['Piano quarto', 'plan:stato-attuale-grid|Piano quarto'], ['Piano quinto', 'plan:stato-attuale-grid|Piano quinto']],
+      '#soluzioni-progettuali': [['Le tre soluzioni', '#soluzioni-progettuali'], ['Soluzione A', 'sol:piano-sol-cards|A'], ['Soluzione B', 'sol:piano-sol-cards|B'], ['Soluzione C', 'sol:piano-sol-cards|C']],
+      '#unita': [['Tutte le unità', '#unita'], ['Soluzione A', 'sol:unita-sol-cards|A'], ['Soluzione B', 'sol:unita-sol-cards|B'], ['Soluzione C', 'sol:unita-sol-cards|C']],
+      '#riepilogo': [['Inizio della tabella', '#riepilogo'], ['Piano terreno e piano interrato', '#piani-stato-attuale'], ["Dati riassuntivi dell'intero stabile", 'h:riepilogo|Dati riassuntivi'], ['Dati nel dettaglio', 'h:riepilogo|Dati nel dettaglio'], ['Dettaglio · Soluzione A', 'sum:A'], ['Dettaglio · Soluzione B', 'sum:B'], ['Dettaglio · Soluzione C', 'sum:C']]
+    };
+    function headerH() { var h = document.getElementById('site-header'); return h ? h.getBoundingClientRect().height : 70; }
+    function scrollToEl(el) { if (!el) return; var target = function () { return el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset) - headerH() - 14; }; window.scrollTo({ top: target(), behavior: 'smooth' }); [700, 1300, 2000].forEach(function (t) { setTimeout(function () { var d = el.getBoundingClientRect().top - headerH() - 14; if (Math.abs(d) > 6) window.scrollTo({ top: target(), behavior: 'smooth' }); }, t); }); }
+    function findHeading(secId, text) { var sec = document.getElementById(secId); if (!sec) return null; var hs = sec.querySelectorAll('h2,h3,h4'); for (var i = 0; i < hs.length; i++) if (hs[i].textContent.trim().indexOf(text) === 0 && hs[i].offsetParent !== null) return hs[i]; return null; }
+    function go(spec) {
+      if (spec.charAt(0) === '#') { scrollToEl(document.querySelector(spec)); return; }
+      var k = spec.split(':')[0], v = spec.slice(k.length + 1), parts = v.split('|');
+      if (k === 'h') { scrollToEl(findHeading(parts[0], parts[1])); }
+      else if (k === 'plan') { var g = document.getElementById(parts[0]); if (!g) return; var t = g.querySelectorAll('.plan-title'); for (var i = 0; i < t.length; i++) if (t[i].textContent.trim() === parts[1]) { scrollToEl(t[i].closest('.plan-card') || t[i].parentElement.parentElement); return; } }
+      else if (k === 'sol') { var b = document.querySelector('#' + parts[0] + ' [data-sol="' + parts[1] + '"]'); if (b) b.click(); setTimeout(function () { scrollToEl(document.getElementById(parts[0])); }, 60); }
+      else if (k === 'sum') { var p = document.querySelector('#summary-pills [data-sum="' + v + '"]'); if (p) p.click(); setTimeout(function () { scrollToEl(document.getElementById('summary-pills')); }, 60); }
+    }
+    function mk(label, spec) { var a = document.createElement('a'); a.href = spec.charAt(0) === '#' ? spec : '#'; a.textContent = label; a.setAttribute('data-go', spec); return a; }
+    var touch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+    document.querySelectorAll('#desktop-nav > .nav-item').forEach(function (item) {
+      var main = item.querySelector(':scope > a'), list = SUB[main.getAttribute('href')]; if (!list) return;
+      item.classList.add('has-sub'); var box = document.createElement('div'); box.className = 'nav-sub';
+      list.forEach(function (e) { box.appendChild(mk(e[0], e[1])); }); item.appendChild(box);
+      main.addEventListener('click', function (ev) { if (touch && !item.classList.contains('open')) { ev.preventDefault(); document.querySelectorAll('#desktop-nav .nav-item.open').forEach(function (o) { o.classList.remove('open'); }); item.classList.add('open'); } });
+    });
+    var drawer = document.getElementById('mobile-drawer');
+    if (drawer) Array.prototype.slice.call(drawer.querySelectorAll(':scope > a')).forEach(function (main) {
+      var list = SUB[main.getAttribute('href')]; if (!list) return;
+      main.classList.add('has-sub'); var box = document.createElement('div'); box.className = 'drawer-sub';
+      list.forEach(function (e) { box.appendChild(mk(e[0], e[1])); }); main.parentNode.insertBefore(box, main.nextSibling);
+    });
+    // tocco sulla voce principale nel menu mobile: apre le sottovoci invece di andare alla sezione
+    if (drawer) drawer.addEventListener('click', function (ev) {
+      var a = ev.target.closest('a'); if (!a) return;
+      if (a.classList.contains('has-sub')) { ev.preventDefault(); ev.stopPropagation(); var open = !a.classList.contains('open'); a.classList.toggle('open', open); a.nextElementSibling.classList.toggle('open', open); }
+    }, true);
+    document.addEventListener('click', function (ev) {
+      var a = ev.target.closest('a[data-go]');
+      if (a) { ev.preventDefault(); var spec = a.getAttribute('data-go'); document.querySelectorAll('#desktop-nav .nav-item.open').forEach(function (o) { o.classList.remove('open'); }); if (drawer) drawer.classList.remove('open'); if (document.activeElement) document.activeElement.blur(); setTimeout(function () { go(spec); }, 30); return; }
+      if (!ev.target.closest('#desktop-nav')) document.querySelectorAll('#desktop-nav .nav-item.open').forEach(function (o) { o.classList.remove('open'); });
+    });
+  })();
   </script>
 </body>
 </html>
