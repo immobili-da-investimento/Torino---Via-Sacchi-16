@@ -2198,10 +2198,11 @@
       main.classList.add('has-sub'); var box = document.createElement('div'); box.className = 'drawer-sub';
       list.forEach(function (e) { box.appendChild(mk(e[0], e[1])); }); main.parentNode.insertBefore(box, main.nextSibling);
     });
-    // tocco sulla voce principale nel menu mobile: apre le sottovoci invece di andare alla sezione
+    // menu mobile: il primo tocco sulla voce apre le sottovoci, il secondo porta al capitolo
     if (drawer) drawer.addEventListener('click', function (ev) {
       var a = ev.target.closest('a'); if (!a) return;
-      if (a.classList.contains('has-sub')) { ev.preventDefault(); ev.stopPropagation(); var open = !a.classList.contains('open'); a.classList.toggle('open', open); a.nextElementSibling.classList.toggle('open', open); }
+      if (a.classList.contains('has-sub') && !a.classList.contains('open')) { ev.preventDefault(); ev.stopPropagation(); drawer.querySelectorAll('a.has-sub.open').forEach(function (o) { o.classList.remove('open'); o.nextElementSibling.classList.remove('open'); }); a.classList.add('open'); a.nextElementSibling.classList.add('open'); }
+      else if (!a.hasAttribute('data-go') && /^#./.test(a.getAttribute('href') || '')) { ev.preventDefault(); ev.stopPropagation(); if (a.classList.contains('has-sub')) { a.classList.remove('open'); a.nextElementSibling.classList.remove('open'); } drawer.classList.remove('open'); var h = a.getAttribute('href'); setTimeout(function () { go(h); }, 30); }
     }, true);
     document.addEventListener('click', function (ev) {
       var a = ev.target.closest('a[data-go]');
