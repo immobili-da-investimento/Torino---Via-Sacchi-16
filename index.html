@@ -137,6 +137,10 @@
     .feature-badge { display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:0.68rem; font-weight:700; text-transform:uppercase; padding:4px 10px; border-radius:999px; background:var(--bg-tint); color:var(--primary); border:1px solid var(--border-strong); margin-bottom:12px; }
     .feature-card h3 { font-size:1.38rem; color:var(--primary); margin-bottom:8px; line-height:1.22; }
     .feature-card p { font-size:0.88rem; color:var(--ink-soft); line-height:1.68; }
+    .feature-card p + p { margin-top:10px; }
+    .feature-card .feature-list { margin:8px 0 10px 1.1em; padding:0; font-size:0.88rem; color:var(--ink-soft); line-height:1.6; }
+    .feature-card .feature-list li { margin-bottom:4px; }
+    .feature-card .feature-list strong { color:var(--primary); font-weight:600; }
 
     .target-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:26px; margin-bottom:48px; }
     .target-card { border-radius:16px; padding:clamp(24px,3vw,34px); display:flex; flex-direction:column; gap:14px; }
@@ -647,7 +651,7 @@
           <div class="hero-kpi"><div class="hero-kpi-val">5 piani</div><div class="hero-kpi-lbl">Stabile storico di pregio con ascensore, alti soffitti, travi a vista e terrazzini</div></div>
           <div class="hero-kpi"><div class="hero-kpi-val">Nuovi interni</div><div class="hero-kpi-lbl">Interni completamente ridisegnati, luminosi e senza spazi sprecati</div></div>
           <div class="hero-kpi"><div class="hero-kpi-val">3 soluzioni</div><div class="hero-kpi-lbl">Configurazioni A, B, C da 1 a 4 unità per piano, da 45 a 241 mq di S.U.</div></div>
-          <div class="hero-kpi"><div class="hero-kpi-val">Chiavi in mano</div><div class="hero-kpi-lbl">Cucine attrezzate, cabine armadi su misura e possibilità di arredi completi</div></div>
+          <div class="hero-kpi"><div class="hero-kpi-val">Chiavi in mano</div><div class="hero-kpi-lbl">Possibilità di arredare ogni ambiente, a catalogo</div></div>
         </div>
 
         <div class="arch-frame hero-photo">
@@ -695,9 +699,9 @@
         </div>
 
         <div class="palazzo-features-grid">
-          <div class="feature-card"><span class="feature-badge">LUCE &amp; DOPPIO AFFACCIO</span><h3>Scala destra ed esposizione privilegiata</h3><p>La posizione lungo la scala destra garantisce doppia esposizione est/sud-est sui portici di Via Sacchi e sud-ovest/ovest sul cortile interno, assicurando luce naturale continua dal mattino al tramonto e ventilazione trasversale.</p></div>
-          <div class="feature-card"><span class="feature-badge">FINITURE CONTEMPORANEE</span><h3>Capitolato personalizzabile</h3><p>Possibilità di personalizzare materiali e finiture con il supporto progettuale di CROTTI STP: parquet di rovere o gres porcellanato di grande formato, rivestimenti moderni, porte interne di design, rubinetterie e palette cromatiche su misura.</p></div>
-          <div class="feature-card"><span class="feature-badge">PRONTO DA VIVERE</span><h3>Consegna chiavi in mano con arredi</h3><p>Cucine complete di elettrodomestici (piano a induzione, forno ventilato, frigo combinato, lavastoviglie, cappa), cabine armadi già attrezzate con ripiani e cassettiere, bagni completi con sanitari sospesi, box doccia in cristallo e zona lavanderia, con la <strong>possibilità di avere arredi completi</strong> su misura per ogni ambiente.</p></div>
+          <div class="feature-card"><span class="feature-badge">LUCE &amp; DOPPIO AFFACCIO</span><h3>Scala destra ed esposizione privilegiata</h3><p>La posizione lungo la scala destra garantisce una <strong>doppia esposizione</strong> che accompagna la luce naturale dal mattino al tramonto:</p><ul class="feature-list"><li><strong>Est e sud-est</strong> sui portici ottocenteschi di Via Sacchi</li><li><strong>Ovest e sud-ovest</strong> sul cortile interno, più riservato e silenzioso</li><li><strong>Ventilazione trasversale</strong> naturale in ogni appartamento</li><li><strong>Soffitti alti</strong>, oltre 4 m ai piani nobili, che amplificano la luce</li></ul><p>Ambienti luminosi e ariosi, piacevoli da vivere in ogni stagione.</p></div>
+          <div class="feature-card"><span class="feature-badge">FINITURE CONTEMPORANEE</span><h3>Capitolato personalizzabile</h3><p>Ogni appartamento si consegna con un <strong>capitolato</strong> che offre già una scelta tra materiali e finiture selezionati, pensati per unire il carattere d'epoca del palazzo a un gusto contemporaneo.</p><p>Chi desidera di più può scegliere nell'<strong>extra-capitolato</strong> materiali e finiture alternativi, con un supporto progettuale dedicato che accompagna l'acquirente nelle scelte e negli abbinamenti, per una casa che rispecchi il proprio stile.</p><p>La personalizzazione si definisce prima della consegna, così da ricevere l'appartamento già finito secondo i propri gusti, senza lavori successivi.</p></div>
+          <div class="feature-card"><span class="feature-badge">PRONTO DA ABITARE</span><h3>Opzione «Chiavi in mano»</h3><p>Si offre la possibilità di avere l'appartamento <strong>arredato in ogni ambiente</strong>, scegliendo a catalogo:</p><ul class="feature-list"><li><strong>Cucina</strong> completa di elettrodomestici</li><li><strong>Cabine armadio</strong> attrezzate</li><li><strong>Bagni</strong> completi, con box doccia e zona lavanderia</li><li><strong>Arredi</strong> per il soggiorno, le camere ed ogni altro ambiente</li></ul><p>Le planimetrie arredate suggeriscono come si può vivere ogni appartamento. Ogni proposta può essere progettata e personalizzata secondo le esigenze dell'acquirente.</p></div>
         </div>
       </div>
     </section>
@@ -1491,7 +1495,7 @@
           // Singole unità: "01 · SOLUZIONE A | APPARTAMENTO" + "PIANO 1°" e titolo "Appartamento 1/A"
           unitSeq[p.solution] = (unitSeq[p.solution] || 0) + 1;
           var uSopp = / Soppalco \|/.test(p.title), uType = uSopp ? 'SOPPALCO' : (/INTERO PIANO/.test(p.tag) ? 'INTERO PIANO' : 'APPARTAMENTO');
-          p.tag = String(unitSeq[p.solution]).padStart(2, '0') + ' · SOLUZIONE ' + p.solution + ' | ' + uType;
+          p.tag = String(unitSeq[p.solution]).padStart(2, '0') + ' · SOLUZIONE ' + p.solution + ' | ' + uType + ' · PLANIMETRIA ARREDATA';
           p.floorLabel = p.floor.toUpperCase() + (uSopp ? ' SOPPALCO' : '');
           p.title = 'Appartamento ' + p.code.replace(/ soppalco$/i, '');
           return;
@@ -1782,7 +1786,7 @@
         var card = document.createElement('article'); card.className = 'plan-card';
         var subHtml = plan.category === 'PIANO' ? '<div class="rooms-subtitle">S.C.V. e S.U. sono i totali delle unità rappresentate nella tavola.</div>' : '';
         var badges = '';
-        if (plan.type === 'ARREDATA') badges += '<span class="media-badge">Arredata</span>';
+        if (plan.type === 'ARREDATA' || plan.type === 'UNITA') badges += '<span class="media-badge">Arredata</span>';
         if (plan.type === 'TECNICA') badges += '<span class="media-badge tech">Tavola tecnica</span>';
         if (plan.isVariant) badges += '<span class="media-badge var">Variante</span>';
         card.innerHTML = '<div class="plan-media-wrap">' + (badges ? '<div class="plan-media-badges">' + badges + '</div>' : '') + '<div class="arch-frame plan-contain"><span class="corner-tl"></span><span class="corner-tr"></span><span class="corner-bl"></span><span class="corner-br"></span><img alt="' + plan.title + '" decoding="async" /><div class="arch-placeholder" style="display:none;"><span class="frame-tag-tl">' + plan.code + '</span><span class="frame-tag-tr">FORMATO ORIZZONTALE</span><p class="arch-placeholder-title">Immagine in attesa di inserimento</p><p class="arch-placeholder-sub">File atteso: images/' + plan.fileBase + '.jpg</p></div></div><button type="button" class="hover-zoom-btn">⤢︎ A schermo intero</button></div><div class="plan-body"><div class="plan-top-meta"><span class="plan-top-code">' + plan.tag + '</span><span class="plan-top-floor">' + (plan.floorLabel || plan.floor) + '</span></div><h3 class="plan-title">' + plan.title + '</h3><div class="plan-metrics"><div class="metric-box"><div class="metric-label">S.C.V. · SUPERFICIE COMMERCIALE</div><div class="metric-value">' + plan.scv + '</div></div><div class="metric-box"><div class="metric-label">S.U. · SUPERFICIE UTILE</div><div class="metric-value">' + plan.su + '</div></div></div>' + INFO_LINKS_HTML + '<div class="rooms-block">' + subHtml + (/SOPPALCO/.test(plan.floorLabel || '') ? '' : '<div class="rooms-header-row"><div class="rooms-kicker">Superficie locali (mq)</div></div>') + buildGroupsHtml(plan.groups, true, plan.groups.length > 1) + '</div><div class="plan-actions"><button type="button" class="btn btn-primary btn-sm btn-dl">⬇︎ Scarica planimetria</button><button type="button" class="btn btn-soft btn-sm btn-det">Dettagli completi</button></div></div>';
@@ -2210,6 +2214,26 @@
       if (a) { ev.preventDefault(); var spec = a.getAttribute('data-go'); document.querySelectorAll('#desktop-nav .nav-item.open').forEach(function (o) { o.classList.remove('open'); }); if (drawer) drawer.classList.remove('open'); if (document.activeElement) document.activeElement.blur(); setTimeout(function () { go(spec); }, 30); return; }
       if (!ev.target.closest('#desktop-nav')) document.querySelectorAll('#desktop-nav .nav-item.open').forEach(function (o) { o.classList.remove('open'); });
     });
+  })();
+  </script>
+  <script>
+  /* Il simbolo « | » non resta mai a fine riga: spazi indivisibili ai suoi lati, in tutto il testo della pagina (anche quello generato dopo). */
+  (function () {
+    var RE = / \| /g, NB = ' | ';
+    function fixText(t) { if (t.nodeValue.indexOf(' | ') > -1 && !/^(SCRIPT|STYLE|TEXTAREA)$/.test(t.parentNode && t.parentNode.nodeName)) t.nodeValue = t.nodeValue.replace(RE, NB); }
+    function fix(root) {
+      var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
+      while ((n = w.nextNode())) list.push(n);
+      list.forEach(fixText);
+    }
+    function start() {
+      fix(document.body);
+      new MutationObserver(function (ms) { ms.forEach(function (m) {
+        if (m.type === 'characterData') fixText(m.target);
+        m.addedNodes && m.addedNodes.forEach(function (x) { if (x.nodeType === 1) fix(x); else if (x.nodeType === 3) fixText(x); });
+      }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   })();
   </script>
 </body>
