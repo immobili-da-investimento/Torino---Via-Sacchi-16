@@ -494,10 +494,17 @@
     .lightbox-topbar { position:fixed; top:0; left:0; right:0; z-index:205; padding:12px 20px; background:rgba(255,255,255,0.96); backdrop-filter:blur(10px); border-bottom:1.5px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
     .lightbox-title { font-size:1.18rem; color:var(--primary); }
     .lightbox-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
-    .lightbox-stage { width:100vw; height:100vh; padding:68px 24px 24px; display:flex; align-items:center; justify-content:center; overflow:auto; cursor:zoom-in; }
-    .lightbox-stage.zoomed { cursor:zoom-out; align-items:flex-start; justify-content:flex-start; }
+    .lightbox-stage { width:100vw; height:100vh; padding:68px 24px 24px; display:flex; align-items:center; justify-content:center; overflow:auto; cursor:default; }
+    .lightbox-stage.zoomed { cursor:grab; align-items:flex-start; justify-content:flex-start; }
+    .lightbox-stage.zoomed.dragging { cursor:grabbing; }
+    .lightbox-stage img { cursor:inherit; user-select:none; -webkit-user-drag:none; }
     .lightbox-stage img { max-width:100%; max-height:100%; object-fit:contain; }
-    .lightbox-stage.zoomed img { max-width:none; max-height:none; width:165%; }
+    .lightbox-stage.zoomed img { max-width:none; max-height:none; margin:auto; }
+    .lb-zoom { display:inline-flex; align-items:center; border:1.5px solid var(--primary); border-radius:999px; overflow:hidden; background:#FFF; }
+    .lb-zoom button { border:0; background:none; color:var(--primary); font:inherit; font-size:0.95rem; font-weight:700; padding:6px 12px; cursor:pointer; }
+    .lb-zoom button:hover { background:var(--accent-light, #EEF6F2); }
+    .lb-zoom .lb-fit { font-size:0.77rem; font-weight:600; border-left:1.5px solid var(--primary); }
+    #lightbox-zoom-level { min-width:52px; text-align:center; font-size:0.75rem; font-weight:600; color:var(--primary); font-variant-numeric:tabular-nums; }
     .lightbox-nav { position:fixed; top:50%; transform:translateY(-50%); z-index:205; width:46px; height:46px; border-radius:50%; background:var(--primary); color:#FFF; border:2px solid #FFF; box-shadow:var(--shadow-md); font-size:1.25rem; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:background var(--transition); }
     .lightbox-nav:hover { background:var(--secondary); }
     .lightbox-nav.prev { left:18px; }
@@ -1034,7 +1041,7 @@
     <div class="lightbox-topbar">
       <div class="lightbox-title" id="lightbox-title">Planimetria</div>
       <div class="lightbox-actions">
-        <button id="lightbox-zoom-btn" type="button" class="btn btn-outline btn-sm">🔍 Zoom 1.6x</button>
+        <div class="lb-zoom" role="group" aria-label="Zoom"><button id="lightbox-zoom-out" type="button" aria-label="Riduci">−</button><span id="lightbox-zoom-level">Adatta</span><button id="lightbox-zoom-in" type="button" aria-label="Ingrandisci">+</button><button id="lightbox-zoom-btn" type="button" class="lb-fit">Adatta</button></div>
         <button id="lightbox-download-btn" type="button" class="btn btn-primary btn-sm">⬇︎ Scarica planimetria</button>
         <button id="lightbox-close-btn" type="button" class="btn btn-secondary btn-sm">✕︎ Chiudi</button>
       </div>
@@ -1698,7 +1705,22 @@
       }
 
       var lbEl = document.getElementById('img-lightbox'), lbImg = document.getElementById('lightbox-img'), lbStage = document.getElementById('lightbox-stage'), lbTitle = document.getElementById('lightbox-title'), lbZoomBtn = document.getElementById('lightbox-zoom-btn'), lbPrevBtn = document.getElementById('lightbox-prev-btn'), lbNextBtn = document.getElementById('lightbox-next-btn'), lbList = [], lbIdx = 0;
-      function setLightboxZoom(zoomed) { lbStage.classList.toggle('zoomed', zoomed); lbZoomBtn.textContent = zoomed ? '🔍 Adatta' : '🔍 Zoom 1.6x'; }
+      var lbZoom = 1, lbFitW = 0;
+      function lbFitWidth() { var cs = getComputedStyle(lbStage), aw = lbStage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ah = lbStage.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom), nw = lbImg.naturalWidth || 1, nh = lbImg.naturalHeight || 1; return Math.min(aw / nw, ah / nh, 1e9) * nw; }
+      /* zoom 1 = immagine intera; sopra 1 compare la manina e l'immagine si trascina; (cx, cy) = punto che resta fermo */
+      function setLightboxZoomLevel(z, cx, cy) {
+        z = Math.max(1, Math.min(4, Math.round(z * 100) / 100));
+        var sr = lbStage.getBoundingClientRect(), r = lbImg.getBoundingClientRect();
+        if (cx == null) { cx = sr.left + sr.width / 2; cy = sr.top + sr.height / 2; }
+        var fx = r.width ? (cx - r.left) / r.width : 0.5, fy = r.height ? (cy - r.top) / r.height : 0.5;
+        if (lbZoom === 1 || !lbFitW) lbFitW = lbFitWidth();
+        lbZoom = z;
+        if (z === 1) { lbStage.classList.remove('zoomed'); lbImg.style.width = ''; }
+        else { lbStage.classList.add('zoomed'); lbImg.style.width = Math.round(lbFitW * z) + 'px'; }
+        document.getElementById('lightbox-zoom-level').textContent = z === 1 ? 'Adatta' : Math.round(z * 100) + '%';
+        if (z > 1) { var r2 = lbImg.getBoundingClientRect(); lbStage.scrollLeft += (r2.left + fx * r2.width) - cx; lbStage.scrollTop += (r2.top + fy * r2.height) - cy; }
+      }
+      function setLightboxZoom(zoomed) { setLightboxZoomLevel(zoomed ? 2 : 1); }
       function renderLightboxSlide() {
         var plan = lbList[lbIdx]; if (!plan) return;
         setLightboxZoom(false);
@@ -1709,8 +1731,30 @@
       }
       function openLightbox(plan, contextList) { lbList = (contextList && contextList.length) ? contextList : [plan]; lbIdx = Math.max(0, lbList.indexOf(plan)); renderLightboxSlide(); lbEl.classList.add('open'); }
       function closeLightbox() { lbEl.classList.remove('open'); }
-      lbStage.addEventListener('click', function () { setLightboxZoom(!lbStage.classList.contains('zoomed')); });
-      lbZoomBtn.addEventListener('click', function (e) { e.stopPropagation(); setLightboxZoom(!lbStage.classList.contains('zoomed')); });
+      /* Schermo intero: − / + / «Adatta», rotella del mouse e clic sull'immagine ingrandiscono nel punto indicato;
+         da ingrandita compare la manina e l'immagine si trascina (col dito su tablet e smartphone). Doppio clic o «Adatta» = immagine intera.
+         Frecce ‹ › e tasti ← → per passare da un'immagine all'altra. */
+      var lbDrag = null, lbMoved = false;
+      lbStage.addEventListener('pointerdown', function (e) {
+        if (!lbStage.classList.contains('zoomed') || e.pointerType !== 'mouse' || e.button !== 0) return;
+        lbDrag = { x: e.clientX, y: e.clientY, sl: lbStage.scrollLeft, st: lbStage.scrollTop }; lbMoved = false;
+        lbStage.classList.add('dragging'); e.preventDefault();
+      });
+      window.addEventListener('pointermove', function (e) {
+        if (!lbDrag) return;
+        var dx = e.clientX - lbDrag.x, dy = e.clientY - lbDrag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 3) lbMoved = true;
+        lbStage.scrollLeft = lbDrag.sl - dx; lbStage.scrollTop = lbDrag.st - dy;
+      });
+      window.addEventListener('pointerup', function () { if (lbDrag) { lbDrag = null; lbStage.classList.remove('dragging'); } });
+      lbStage.addEventListener('click', function (e) { if (lbZoom === 1 && e.target === lbImg) setLightboxZoomLevel(2, e.clientX, e.clientY); });
+      lbStage.addEventListener('dblclick', function () { if (lbZoom > 1) setLightboxZoomLevel(1); });
+      lbStage.addEventListener('wheel', function (e) { if (!lbEl.classList.contains('open')) return; e.preventDefault(); setLightboxZoomLevel(lbZoom * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY); }, { passive: false });
+      document.getElementById('lightbox-zoom-in').addEventListener('click', function (e) { e.stopPropagation(); setLightboxZoomLevel(lbZoom + 0.5); });
+      document.getElementById('lightbox-zoom-out').addEventListener('click', function (e) { e.stopPropagation(); setLightboxZoomLevel(lbZoom - 0.5); });
+      window.addEventListener('resize', function () { if (lbEl.classList.contains('open')) { lbFitW = 0; setLightboxZoomLevel(1); } });
+      lbImg.draggable = false;
+      lbZoomBtn.addEventListener('click', function (e) { e.stopPropagation(); setLightboxZoomLevel(1); });
       lbPrevBtn.addEventListener('click', function (e) { e.stopPropagation(); if (lbIdx > 0) { lbIdx--; renderLightboxSlide(); } });
       lbNextBtn.addEventListener('click', function (e) { e.stopPropagation(); if (lbIdx < lbList.length - 1) { lbIdx++; renderLightboxSlide(); } });
       document.getElementById('lightbox-close-btn').addEventListener('click', closeLightbox);
